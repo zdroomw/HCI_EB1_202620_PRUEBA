@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prueba Examen IHC</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <button onclick="mostrarPantalla('pantalla1')">Segmento 1</button>
+        <button onclick="mostrarPantalla('pantalla2')">Segmento 2</button>
+        <button onclick="mostrarPantalla('pantalla3')">Segmento 3</button>
+    </nav>
+
+    <main>
+        <section id="pantalla1" class="pantalla activa">
+            <h1>Pantalla 1: Jóvenes Aventureros</h1>
+            <p>Aquí van las funcionalidades del segmento 1.</p>
+            <button class="btn-acento" onclick="alert('Simulación de IA: Ruta recomendada generada')">Generar Ruta con IA</button>
+        </section>
+
+        <section id="pantalla2" class="pantalla">
+            <h1>Pantalla 2: Familias</h1>
+            <p>Aquí van las funcionalidades del segmento 2.</p>
+        </section>
+
+        <section id="pantalla3" class="pantalla">
+            <h1>Pantalla 3: Adultos Mayores</h1>
+            <p>Aquí van las funcionalidades del segmento 3 con texto grande y claro.</p>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
