@@ -3,31 +3,112 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Prueba Examen IHC</title>
+    <title>Explora Perú - Solución UX/UI</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <nav class="navbar">
-        <button onclick="mostrarPantalla('pantalla1')">Segmento 1</button>
-        <button onclick="mostrarPantalla('pantalla2')">Segmento 2</button>
-        <button onclick="mostrarPantalla('pantalla3')">Segmento 3</button>
-    </nav>
+    <!-- Barra de navegación (30% Secundario) -->
+    <header class="navbar">
+        <div class="logo">Explora Perú</div>
+        <nav class="nav-links">
+            <button class="nav-btn active" onclick="cambiarPantalla('pantalla1', this)">1. Aventura</button>
+            <button class="nav-btn" onclick="cambiarPantalla('pantalla2', this)">2. Familias</button>
+            <button class="nav-btn" onclick="cambiarPantalla('pantalla3', this)">3. Adulto Mayor</button>
+        </nav>
+    </header>
 
-    <main>
+    <main class="container">
+        <!-- PANTALLA 1: JÓVENES / AVENTURA -->
         <section id="pantalla1" class="pantalla activa">
-            <h1>Pantalla 1: Jóvenes Aventureros</h1>
-            <p>Aquí van las funcionalidades del segmento 1.</p>
-            <button class="btn-acento" onclick="alert('Simulación de IA: Ruta recomendada generada')">Generar Ruta con IA</button>
+            <div class="status-bar">
+                <span class="badge-offline" id="estadoOffline">● Modo Offline Activo</span>
+            </div>
+
+            <div class="search-box">
+                <input type="text" id="busquedaAventura" placeholder="¿A dónde vamos?">
+                <button class="btn-acento" onclick="simularBusquedaFoto()">📷 Buscar por foto (IA)</button>
+            </div>
+
+            <div id="resultadoIA1" class="ia-box oculto">
+                <p id="textoIA1"></p>
+                <div class="ia-controls">
+                    <button class="btn-secundario" onclick="ajustarNivelIA()">Cambiar a Nivel Moderado</button>
+                    <button class="btn-cancelar" onclick="cerrarIA('resultadoIA1')">Rechazar sugerencia</button>
+                </div>
+            </div>
+
+            <article class="card">
+                <div class="card-img-placeholder">Foto: Laguna 69 - Huaraz</div>
+                <div class="card-body">
+                    <div class="card-header">
+                        <h2>Laguna 69 - Huaraz</h2>
+                        <span class="tag-alerta">Nivel físico: ALTO</span>
+                    </div>
+                    <p class="alerta-texto">⚠️ Requiere preparación física previa (4,600 m s. n. m.).</p>
+                    <div class="card-actions">
+                        <button class="btn-secundario" onclick="guardarOffline()">Guardar sin internet</button>
+                        <button class="btn-acento" onclick="verPlanB()">Ver Plan B (IA)</button>
+                    </div>
+                </div>
+            </article>
         </section>
 
+        <!-- PANTALLA 2: FAMILIAS -->
         <section id="pantalla2" class="pantalla">
-            <h1>Pantalla 2: Familias</h1>
-            <p>Aquí van las funcionalidades del segmento 2.</p>
+            <div class="filtros-activos">
+                <span>Filtros activos:</span>
+                <button class="pill active" onclick="this.classList.toggle('active')">✓ Apto niños</button>
+                <button class="pill active" onclick="this.classList.toggle('active')">✓ Sin caminatas largas</button>
+            </div>
+
+            <!-- Calculadora de presupuesto con control de usuario -->
+            <div class="calculadora-box">
+                <h3>Calculadora de Presupuesto (IA)</h3>
+                <div class="calc-grid">
+                    <label>Transporte (S/): <input type="number" id="gastoTrans" value="200" oninput="calcularTotal()"></label>
+                    <label>Alojamiento (S/): <input type="number" id="gastoAloj" value="350" oninput="calcularTotal()"></label>
+                    <label>Comida (S/): <input type="number" id="gastoComida" value="150" oninput="calcularTotal()"></label>
+                </div>
+                <p class="total-precio">Total estimado: <strong>S/ <span id="totalPresupuesto">700</span></strong></p>
+            </div>
+
+            <article class="card">
+                <div class="card-body">
+                    <div class="card-header">
+                        <h2>Tour Valle Sagrado Familiar</h2>
+                        <span class="tag-verificado">✓ Proveedor Verificado</span>
+                    </div>
+                    <p class="rating">★ 4.9 (120 reseñas de familias)</p>
+                    <p class="restriccion">ℹ️ Restricción: Apto desde 4 años. Incluye paradas de descanso.</p>
+                    <button class="btn-acento full-width" onclick="alert('Reserva familiar iniciada. Sin cargos ocultos.')">Reservar para familia</button>
+                </div>
+            </article>
         </section>
 
-        <section id="pantalla3" class="pantalla">
-            <h1>Pantalla 3: Adultos Mayores</h1>
-            <p>Aquí van las funcionalidades del segmento 3 con texto grande y claro.</p>
+        <!-- PANTALLA 3: ADULTOS MAYORES (DISEÑO INCLUSIVO) -->
+        <section id="pantalla3" class="pantalla modo-inclusivo">
+            <div class="inclusivo-header">
+                <button class="btn-grande-sec" onclick="cambiarPantalla('pantalla1', document.querySelectorAll('.nav-btn')[0])">← Atrás</button>
+                <span class="paso-indicador">Paso 1 de 3</span>
+                <button class="btn-grande-sec" onclick="alert('Línea de ayuda: 0800-12345. Un asesor te guiará paso a paso.')">? Ayuda</button>
+            </div>
+
+            <div class="voz-container">
+                <button class="btn-voz" onclick="simularVoz()">🎤 Toca y habla para buscar</button>
+                <p id="textoVoz" class="voz-feedback">Puedes pausar o corregir lo que dictes.</p>
+            </div>
+
+            <div class="menu-simple">
+                <button class="btn-menu-grande" onclick="alert('Mostrando destinos tranquilos y accesibles...')">🗺️ Ver Destinos</button>
+                <button class="btn-menu-grande" onclick="alert('Tienes 1 viaje guardado: Tour Cusco Clásico.')">🎒 Mis Viajes</button>
+                <button class="btn-menu-grande" onclick="alert('Enlace copiado para enviar a tu familiar por WhatsApp.')">👨‍👩‍👧 Compartir con familiar</button>
+            </div>
+
+            <div class="resumen-claro">
+                <h3>Resumen claro de reserva</h3>
+                <p><strong>Tour Cusco Clásico</strong> — Total: <strong>S/ 180</strong> (Sin cargos ocultos)</p>
+                <button class="btn-acento btn-grande-acento" onclick="confirmarReservaMayor()">Confirmar reserva</button>
+            </div>
         </section>
     </main>
 
